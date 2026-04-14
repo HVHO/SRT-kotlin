@@ -1,3 +1,4 @@
+import org.gradle.api.GradleException
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.jvm.toolchain.JavaLanguageVersion
@@ -20,9 +21,20 @@ version = providers.gradleProperty("releaseVersion")
     .orElse(providers.gradleProperty("VERSION_NAME"))
     .get()
 
+val releaseTagPattern = Regex("""^v(\d+)\.(\d+)\.(\d+)$""")
+val releaseTag = providers.gradleProperty("releaseTag")
+    .orElse(providers.environmentVariable("GITHUB_REF_NAME"))
+val releaseVersion = providers.gradleProperty("releaseVersion")
+    .orElse(providers.gradleProperty("VERSION_NAME"))
+
 val libraryArtifactId = providers.gradleProperty("POM_ARTIFACT_ID")
 val libraryPackage = providers.gradleProperty("LIBRARY_PACKAGE")
-val sonatypeStagingProfileId = providers.gradleProperty("sonatypeStagingProfileId")
+val mavenCentralUsername = providers.gradleProperty("mavenCentralUsername")
+    .orElse(providers.gradleProperty("sonatypeUsername"))
+val mavenCentralPassword = providers.gradleProperty("mavenCentralPassword")
+    .orElse(providers.gradleProperty("sonatypePassword"))
+val mavenCentralStagingProfileId = providers.gradleProperty("mavenCentralStagingProfileId")
+    .orElse(providers.gradleProperty("sonatypeStagingProfileId"))
 
 base {
     archivesName.set(libraryArtifactId.get())
@@ -78,6 +90,17 @@ tasks.register<Test>("liveSmokeTest") {
         includeTags("live-smoke")
     }
     shouldRunAfter(tasks.named("test"))
+    doFirst {
+        val missingCredentials = listOf("SRT_USERNAME", "SRT_PASSWORD")
+            .filter { System.getenv(it).isNullOrBlank() }
+        if (missingCredentials.isNotEmpty()) {
+            throw GradleException(
+                "Missing required live smoke credential environment variable(s): " +
+                    missingCredentials.joinToString(", ") +
+                    ". Export the missing variable(s) and rerun ./gradlew liveSmokeTest.",
+            )
+        }
+    }
 }
 
 tasks.named<Jar>("jar") {
@@ -131,13 +154,15 @@ nexusPublishing {
 
     repositories {
         sonatype {
-            nexusUrl.set(uri("https://s01.oss.sonatype.org/service/local/"))
-            snapshotRepositoryUrl.set(uri("https://s01.oss.sonatype.org/content/repositories/snapshots/"))
-            username.set(providers.gradleProperty("sonatypeUsername"))
-            password.set(providers.gradleProperty("sonatypePassword"))
+            // Sonatype Central's Portal exposes an OSSRH staging compatibility service,
+            // which lets this existing maven-publish + nexus-publish workflow stay intact.
+            nexusUrl.set(uri("https://ossrh-staging-api.central.sonatype.com/service/local/"))
+            snapshotRepositoryUrl.set(uri("https://central.sonatype.com/repository/maven-snapshots/"))
+            username.set(mavenCentralUsername)
+            password.set(mavenCentralPassword)
 
-            if (sonatypeStagingProfileId.isPresent) {
-                stagingProfileId.set(sonatypeStagingProfileId)
+            if (mavenCentralStagingProfileId.isPresent) {
+                stagingProfileId.set(mavenCentralStagingProfileId)
             }
         }
     }
@@ -168,11 +193,57 @@ tasks.named("check") {
 
 tasks.register("releaseToMavenCentral") {
     group = "publishing"
-    description = "Publishes signed artifacts to Sonatype and releases the staging repository."
+    description = "Publishes signed artifacts to Sonatype Central and releases the staging repository."
     dependsOn("publishToSonatype")
     dependsOn("closeAndReleaseSonatypeStagingRepository")
 }
 
 tasks.named("closeAndReleaseSonatypeStagingRepository") {
     mustRunAfter("publishToSonatype")
+}
+
+tasks.register("validateReleasePreflight") {
+    group = "publishing"
+    description = "Validates release tag and resolved versions before publishing."
+
+    doLast {
+        val tag = releaseTag.orNull?.trim().orEmpty()
+        val match = releaseTagPattern.matchEntire(tag)
+            ?: error("Release tags must match vMAJOR.MINOR.PATCH exactly; got '$tag'.")
+
+        val normalizedVersion = match.groupValues.drop(1).joinToString(".")
+        val resolvedVersion = version.toString()
+        val propertyVersion = releaseVersion.orNull?.trim().orEmpty()
+
+        check(!normalizedVersion.endsWith("-SNAPSHOT")) {
+            "Release tags must not resolve to SNAPSHOT versions; got '$normalizedVersion'."
+        }
+        check(!resolvedVersion.endsWith("-SNAPSHOT")) {
+            "Resolved Gradle version must not be SNAPSHOT for release tags; got '$resolvedVersion'."
+        }
+        check(resolvedVersion == normalizedVersion) {
+            "Resolved Gradle version '$resolvedVersion' must match normalized tag version '$normalizedVersion'."
+        }
+        check(propertyVersion == normalizedVersion) {
+            "releaseVersion property '$propertyVersion' must match normalized tag version '$normalizedVersion'."
+        }
+
+        val publicationVersions = publishing.publications.withType<MavenPublication>().map { it.version }.toSet()
+        check(publicationVersions == setOf(normalizedVersion)) {
+            "Publication versions $publicationVersions must match normalized tag version '$normalizedVersion'."
+        }
+
+        val archiveVersions = listOf(
+            tasks.named<Jar>("jar").get().archiveVersion.orNull,
+            tasks.named<Jar>("sourcesJar").get().archiveVersion.orNull,
+            tasks.named<Jar>("javadocJar").get().archiveVersion.orNull,
+        ).mapNotNull { it?.toString() }.toSet()
+        check(archiveVersions == setOf(normalizedVersion)) {
+            "Artifact versions $archiveVersions must match normalized tag version '$normalizedVersion'."
+        }
+    }
+}
+
+tasks.named("releaseToMavenCentral") {
+    dependsOn("validateReleasePreflight")
 }

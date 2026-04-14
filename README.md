@@ -134,20 +134,11 @@ client.logout();
 
 - The Kotlin payWithCard API path is designed for testing and educational purposes, not production usage.
 
-## Local verification commands
+## Release operator runbook
 
-- Build docs and test locally (Java 11 baseline):
-
-cd ../SRT-kotlin && ./gradlew dokkaHtml
-cd ../SRT-kotlin && ./gradlew :samples:java-smoke:test
-cd ../SRT-kotlin && ./gradlew test
-
-## Publish metadata
-
-- This module is prepared for Maven Central publication. Check:
-  - gradle.properties: POM_ARTIFACT_ID, POM_NAME, POM_DESCRIPTION, POM_URL, POM_LICENSE_NAME/URL, POM_DEVELOPER_ID/NAME, POM_SCM_URL/CONNECTION/DEV_CONNECTION
-  - build.gradle.kts: MavenPublication, signing, apiValidation wiring
-- Java 11 baseline; Kotlin DSL uses toolchains.
+- The canonical operator instructions for offline verification, protected live smoke, tag creation, duplicate-version handling, and Maven Central verification live in [`docs/release-runbook.md`](docs/release-runbook.md).
+- PR and `main` verification stay secret-free; release-only approvals and secrets are isolated behind the protected `release-live-smoke` and `release-publish` GitHub environments.
+- Canonical release tags are `vMAJOR.MINOR.PATCH` only.
 
 ## Coordinates and constraints
 
@@ -159,4 +150,3 @@ cd ../SRT-kotlin && ./gradlew test
 - Experimental payment API with opt-in
 - Session ownership per client instance
 - Unsupported scope / non-goals
-- Local verification commands

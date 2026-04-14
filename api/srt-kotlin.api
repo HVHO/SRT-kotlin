@@ -22,6 +22,7 @@ public final class io/github/hvho1119/srt/CardPaymentRequest {
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
+
 public final class io/github/hvho1119/srt/CardPaymentRequest$Companion {
 }
 
@@ -270,3 +271,4 @@ public final class io/github/hvho1119/srt/Train {
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
+
