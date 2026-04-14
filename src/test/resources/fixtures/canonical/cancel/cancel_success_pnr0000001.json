@@ -1,0 +1,7 @@
+{
+  "reservationId": "PNR0000001",
+  "cancelled": true,
+  "messageCode": "0",
+  "message": "정상적으로 취소되었습니다.",
+  "sourceReservationFixture": "fixtures/canonical/reserve/reserve_general_success.json"
+}

@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "id": "login-phone",
+      "feature": "login",
+      "status": "python-mock-ported",
+      "pythonReferences": [
+        "tests/test_srt_mock.py:45-69",
+        "SRT/srt.py:99-143"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.phoneLoginFixtureUsesPythonMode3AndHyphenStripping",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/python/mock_responses/login_success.json",
+        "fixtures/python/mock_responses/login_fail_password.json",
+        "fixtures/python/mock_responses/login_fail_no_user.json"
+      ]
+    },
+    {
+      "id": "login-email",
+      "feature": "login",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "SRT/srt.py:99-123"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.syntheticLoginFixturesCoverEmailAndMembershipModes",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/auth/login_success_email.json"
+      ]
+    },
+    {
+      "id": "login-membership-id",
+      "feature": "login",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "SRT/srt.py:99-123"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.syntheticLoginFixturesCoverEmailAndMembershipModes",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/auth/login_success_membership_id.json"
+      ]
+    },
+    {
+      "id": "logout",
+      "feature": "logout",
+      "status": "python-mock-ported",
+      "pythonReferences": [
+        "tests/test_srt_mock.py:72-80",
+        "SRT/srt.py:145-162"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.logoutFixtureClearsIdentityFields",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/python/mock_responses/logout_success.json"
+      ]
+    },
+    {
+      "id": "search",
+      "feature": "search",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "tests/test_srt.py:32-40",
+        "SRT/srt.py:164-303",
+        "SRT/train.py:8-80"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.searchAndReservationFixturesStayCrossLinked",
+        "io.github.hvho1119.srt.SrtMockFixtureTest.standbyFixturesPreserveWaitlistAndOptionFlags",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/search/search_suseo_busan.json",
+        "fixtures/canonical/search/search_suseo_daejeon_waitlist.json"
+      ]
+    },
+    {
+      "id": "reserve",
+      "feature": "reserve",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "tests/test_srt.py:69-95",
+        "SRT/srt.py:393-514"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.searchAndReservationFixturesStayCrossLinked",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/reserve/reserve_general_success.json"
+      ]
+    },
+    {
+      "id": "reservations",
+      "feature": "reservations",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "tests/test_srt.py:43-45",
+        "SRT/srt.py:556-597"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.reservationsAndTicketFixturesStayLinked",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/reservations/list_reservations_mixed.json"
+      ]
+    },
+    {
+      "id": "ticket-detail",
+      "feature": "ticket-detail",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "SRT/srt.py:598-637"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.reservationsAndTicketFixturesStayLinked",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/tickets/ticket_detail_pnr0000001.json",
+        "fixtures/canonical/tickets/ticket_detail_pnr0000002.json"
+      ]
+    },
+    {
+      "id": "cancel",
+      "feature": "cancel",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "tests/test_srt.py:69-95",
+        "SRT/srt.py:639-675"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.searchAndReservationFixturesStayCrossLinked",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/cancel/cancel_success_pnr0000001.json"
+      ]
+    },
+    {
+      "id": "standby-and-options",
+      "feature": "standby",
+      "status": "synthetic-canonical",
+      "pythonReferences": [
+        "tests/test_srt.py:47-67",
+        "SRT/srt.py:367-555"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.standbyFixturesPreserveWaitlistAndOptionFlags",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/canonical/standby/standby_reserve_success.json",
+        "fixtures/canonical/standby/standby_option_success_wait0000001.json"
+      ]
+    },
+    {
+      "id": "payment-results",
+      "feature": "payment",
+      "status": "python-mock-ported",
+      "pythonReferences": [
+        "tests/test_srt_mock.py:117-367",
+        "SRT/srt.py:677-755",
+        "docs/advanced.md:44-74"
+      ],
+      "kotlinTests": [
+        "io.github.hvho1119.srt.SrtMockFixtureTest.paymentFixturesPreservePythonCodesAndMessages",
+        "io.github.hvho1119.srt.SrtParityMatrixTest.parityMatrixIncludesAllPlannedRows"
+      ],
+      "fixtures": [
+        "fixtures/python/mock_responses/pay_with_card_success.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_bad_request.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_cant_installment.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_card_password.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_expired_card.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_invalid_auth_number.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_invalid_card_number.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_invalid_expiration_date.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_invalid_reservation.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_over_limit.json",
+        "fixtures/python/mock_responses/pay_with_card_fail_suspension_card.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '*.*.*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      release-version: ${{ steps.version.outputs.value }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release version from tag
+        id: version
+        shell: bash
+        run: |
+          ref_name="${GITHUB_REF_NAME#v}"
+          if [ -z "$ref_name" ]; then
+            printf 'A tag ref is required for release validation.\n' >&2
+            exit 1
+          fi
+          printf 'value=%s\n' "$ref_name" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate release build without remote publishing
+        env:
+          ORG_GRADLE_PROJECT_releaseVersion: ${{ steps.version.outputs.value }}
+        run: ./gradlew clean check apiCheck dokkaHtml publishToMavenLocal
+
+  publish-maven-central:
+    needs: validate-release
+    if: ${{ secrets.SONATYPE_USERNAME != '' && secrets.SONATYPE_PASSWORD != '' && secrets.SIGNING_KEY != '' && secrets.SIGNING_PASSWORD != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Publish signed artifacts to Maven Central
+        env:
+          ORG_GRADLE_PROJECT_releaseVersion: ${{ needs.validate-release.outputs.release-version }}
+          ORG_GRADLE_PROJECT_sonatypeUsername: ${{ secrets.SONATYPE_USERNAME }}
+          ORG_GRADLE_PROJECT_sonatypePassword: ${{ secrets.SONATYPE_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_sonatypeStagingProfileId: ${{ secrets.SONATYPE_STAGING_PROFILE_ID }}
+        run: ./gradlew releaseToMavenCentral

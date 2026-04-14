@@ -1,0 +1,18 @@
+{
+  "RTNCD": "Y",
+  "MSG": "정상적으로 로그인되었습니다.",
+  "userMap": {
+    "MB_CRD_NO": "1234123412",
+    "CUST_MG_NO": "MEMBER00001",
+    "CUST_NM": "홍길동",
+    "MBL_PHONE": "010-1234-1234"
+  },
+  "commandMap": {
+    "page": "menu",
+    "srchDvCd": "2",
+    "srchDvNm": "hong@example.com",
+    "login_idIdx": "2",
+    "login_idVal": "hong@example.com",
+    "hmpgPwdCphd": "password"
+  }
+}

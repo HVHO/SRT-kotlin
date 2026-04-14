@@ -1,0 +1,21 @@
+{
+  "reservationId": "PNR0000002",
+  "tickets": [
+    {
+      "passengerType": "ADULT",
+      "count": 1,
+      "carNumber": "8",
+      "seatNumber": "8A",
+      "price": 36900,
+      "discount": 0
+    },
+    {
+      "passengerType": "SENIOR",
+      "count": 1,
+      "carNumber": "8",
+      "seatNumber": "8B",
+      "price": 30900,
+      "discount": 6000
+    }
+  ]
+}

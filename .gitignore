@@ -1,0 +1,10 @@
+.gradle/
+.gradle-user-home/
+.idea/
+.kotlin/
+build/
+*/build/
+.jdk/
+out/
+
+!gradle/wrapper/gradle-wrapper.jar

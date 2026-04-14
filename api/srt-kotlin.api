@@ -1,0 +1,272 @@
+public final class io/github/hvho1119/srt/CardPaymentRequest {
+	public static final field BUSINESS_CARD_TYPE Ljava/lang/String;
+	public static final field Companion Lio/github/hvho1119/srt/CardPaymentRequest$Companion;
+	public static final field PERSONAL_CARD_TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Lio/github/hvho1119/srt/CardPaymentRequest;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/CardPaymentRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lio/github/hvho1119/srt/CardPaymentRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCardNumber ()Ljava/lang/String;
+	public final fun getCardType ()Ljava/lang/String;
+	public final fun getExpiry ()Ljava/lang/String;
+	public final fun getInstallment ()I
+	public final fun getPasswordFragment ()Ljava/lang/String;
+	public final fun getValidationNumber ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+public final class io/github/hvho1119/srt/CardPaymentRequest$Companion {
+}
+
+public abstract interface annotation class io/github/hvho1119/srt/ExperimentalSrtPaymentApi : java/lang/annotation/Annotation {
+}
+
+public final class io/github/hvho1119/srt/Passenger {
+	public fun <init> (Lio/github/hvho1119/srt/PassengerType;I)V
+	public synthetic fun <init> (Lio/github/hvho1119/srt/PassengerType;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvho1119/srt/PassengerType;
+	public final fun component2 ()I
+	public final fun copy (Lio/github/hvho1119/srt/PassengerType;I)Lio/github/hvho1119/srt/Passenger;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/Passenger;Lio/github/hvho1119/srt/PassengerType;IILjava/lang/Object;)Lio/github/hvho1119/srt/Passenger;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getType ()Lio/github/hvho1119/srt/PassengerType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/PassengerType : java/lang/Enum {
+	public static final field ADULT Lio/github/hvho1119/srt/PassengerType;
+	public static final field CHILD Lio/github/hvho1119/srt/PassengerType;
+	public static final field DISABILITY_1_TO_3 Lio/github/hvho1119/srt/PassengerType;
+	public static final field DISABILITY_4_TO_6 Lio/github/hvho1119/srt/PassengerType;
+	public static final field SENIOR Lio/github/hvho1119/srt/PassengerType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvho1119/srt/PassengerType;
+	public static fun values ()[Lio/github/hvho1119/srt/PassengerType;
+}
+
+public final class io/github/hvho1119/srt/ReservableTrainSnapshot {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)Lio/github/hvho1119/srt/ReservableTrainSnapshot;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/ReservableTrainSnapshot;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZILjava/lang/Object;)Lio/github/hvho1119/srt/ReservableTrainSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArrivalStationCode ()Ljava/lang/String;
+	public final fun getArrivalStationConstitutionOrder ()Ljava/lang/String;
+	public final fun getArrivalStationRunOrder ()Ljava/lang/String;
+	public final fun getDepartureStationCode ()Ljava/lang/String;
+	public final fun getDepartureStationConstitutionOrder ()Ljava/lang/String;
+	public final fun getDepartureStationRunOrder ()Ljava/lang/String;
+	public final fun getGeneralSeatsAvailable ()Z
+	public final fun getSpecialSeatsAvailable ()Z
+	public final fun getTrainCode ()Ljava/lang/String;
+	public final fun getWaitlistAvailable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/Reservation {
+	public fun <init> (Ljava/lang/String;Lio/github/hvho1119/srt/Train;IJLjava/time/LocalDateTime;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/hvho1119/srt/Train;
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/time/LocalDateTime;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Lio/github/hvho1119/srt/Train;IJLjava/time/LocalDateTime;Z)Lio/github/hvho1119/srt/Reservation;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/Reservation;Ljava/lang/String;Lio/github/hvho1119/srt/Train;IJLjava/time/LocalDateTime;ZILjava/lang/Object;)Lio/github/hvho1119/srt/Reservation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPaid ()Z
+	public final fun getPassengerCount ()I
+	public final fun getPaymentDeadline ()Ljava/time/LocalDateTime;
+	public final fun getReservationId ()Ljava/lang/String;
+	public final fun getTotalPrice ()J
+	public final fun getTrain ()Lio/github/hvho1119/srt/Train;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/ReservationRequest {
+	public fun <init> (Lio/github/hvho1119/srt/Train;Ljava/util/List;Lio/github/hvho1119/srt/SeatPreference;)V
+	public synthetic fun <init> (Lio/github/hvho1119/srt/Train;Ljava/util/List;Lio/github/hvho1119/srt/SeatPreference;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvho1119/srt/Train;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lio/github/hvho1119/srt/SeatPreference;
+	public final fun copy (Lio/github/hvho1119/srt/Train;Ljava/util/List;Lio/github/hvho1119/srt/SeatPreference;)Lio/github/hvho1119/srt/ReservationRequest;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/ReservationRequest;Lio/github/hvho1119/srt/Train;Ljava/util/List;Lio/github/hvho1119/srt/SeatPreference;ILjava/lang/Object;)Lio/github/hvho1119/srt/ReservationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPassengers ()Ljava/util/List;
+	public final fun getSeatPreference ()Lio/github/hvho1119/srt/SeatPreference;
+	public final fun getTrain ()Lio/github/hvho1119/srt/Train;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/SearchRequest {
+	public fun <init> (Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDate;Ljava/time/LocalTime;Ljava/time/LocalTime;Z)V
+	public synthetic fun <init> (Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDate;Ljava/time/LocalTime;Ljava/time/LocalTime;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvho1119/srt/Station;
+	public final fun component2 ()Lio/github/hvho1119/srt/Station;
+	public final fun component3 ()Ljava/time/LocalDate;
+	public final fun component4 ()Ljava/time/LocalTime;
+	public final fun component5 ()Ljava/time/LocalTime;
+	public final fun component6 ()Z
+	public final fun copy (Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDate;Ljava/time/LocalTime;Ljava/time/LocalTime;Z)Lio/github/hvho1119/srt/SearchRequest;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/SearchRequest;Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDate;Ljava/time/LocalTime;Ljava/time/LocalTime;ZILjava/lang/Object;)Lio/github/hvho1119/srt/SearchRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArrivalStation ()Lio/github/hvho1119/srt/Station;
+	public final fun getAvailableOnly ()Z
+	public final fun getDepartureDate ()Ljava/time/LocalDate;
+	public final fun getDepartureStation ()Lio/github/hvho1119/srt/Station;
+	public final fun getDepartureTime ()Ljava/time/LocalTime;
+	public final fun getTimeLimit ()Ljava/time/LocalTime;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/SeatPreference : java/lang/Enum {
+	public static final field GENERAL_FIRST Lio/github/hvho1119/srt/SeatPreference;
+	public static final field GENERAL_ONLY Lio/github/hvho1119/srt/SeatPreference;
+	public static final field SPECIAL_FIRST Lio/github/hvho1119/srt/SeatPreference;
+	public static final field SPECIAL_ONLY Lio/github/hvho1119/srt/SeatPreference;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvho1119/srt/SeatPreference;
+	public static fun values ()[Lio/github/hvho1119/srt/SeatPreference;
+}
+
+public class io/github/hvho1119/srt/SrtAuthenticationException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtClient {
+	public fun <init> ()V
+	public final fun cancel (Lio/github/hvho1119/srt/Reservation;)Z
+	public final fun cancel (Ljava/lang/String;)Z
+	public final fun extractReservableMetadata (Lio/github/hvho1119/srt/Train;)Lio/github/hvho1119/srt/ReservableTrainSnapshot;
+	public final fun getTickets (Lio/github/hvho1119/srt/Reservation;)Ljava/util/List;
+	public final fun getTickets (Ljava/lang/String;)Ljava/util/List;
+	public final fun isLoggedIn ()Z
+	public final fun listReservations (Z)Ljava/util/List;
+	public static synthetic fun listReservations$default (Lio/github/hvho1119/srt/SrtClient;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun login (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun logout ()V
+	public final fun payWithCard (Lio/github/hvho1119/srt/Reservation;Lio/github/hvho1119/srt/CardPaymentRequest;)Z
+	public final fun preloadReservableMetadata (Lio/github/hvho1119/srt/Train;Lio/github/hvho1119/srt/ReservableTrainSnapshot;)V
+	public final fun reserve (Lio/github/hvho1119/srt/ReservationRequest;)Lio/github/hvho1119/srt/Reservation;
+	public final fun reserveStandby (Lio/github/hvho1119/srt/ReservationRequest;Ljava/lang/String;)Lio/github/hvho1119/srt/Reservation;
+	public final fun search (Lio/github/hvho1119/srt/SearchRequest;)Ljava/util/List;
+	public final fun updateStandbyOptions (Lio/github/hvho1119/srt/Reservation;ZZLjava/lang/String;)Z
+	public final fun updateStandbyOptions (Ljava/lang/String;ZZLjava/lang/String;)Z
+	public static synthetic fun updateStandbyOptions$default (Lio/github/hvho1119/srt/SrtClient;Lio/github/hvho1119/srt/Reservation;ZZLjava/lang/String;ILjava/lang/Object;)Z
+	public static synthetic fun updateStandbyOptions$default (Lio/github/hvho1119/srt/SrtClient;Ljava/lang/String;ZZLjava/lang/String;ILjava/lang/Object;)Z
+}
+
+public class io/github/hvho1119/srt/SrtException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtNetFunnelException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtNetworkException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtNotLoggedInException : io/github/hvho1119/srt/SrtAuthenticationException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtOperationException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtProtocolException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/SrtValidationException : io/github/hvho1119/srt/SrtException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hvho1119/srt/Station {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/hvho1119/srt/Station;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/Station;Ljava/lang/String;ILjava/lang/Object;)Lio/github/hvho1119/srt/Station;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/Ticket {
+	public fun <init> (Ljava/lang/String;Lio/github/hvho1119/srt/Passenger;Ljava/lang/String;Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/hvho1119/srt/Passenger;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun copy (Ljava/lang/String;Lio/github/hvho1119/srt/Passenger;Ljava/lang/String;Ljava/lang/String;JJ)Lio/github/hvho1119/srt/Ticket;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/Ticket;Ljava/lang/String;Lio/github/hvho1119/srt/Passenger;Ljava/lang/String;Ljava/lang/String;JJILjava/lang/Object;)Lio/github/hvho1119/srt/Ticket;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCarNumber ()Ljava/lang/String;
+	public final fun getDiscount ()J
+	public final fun getPassenger ()Lio/github/hvho1119/srt/Passenger;
+	public final fun getPrice ()J
+	public final fun getReservationId ()Ljava/lang/String;
+	public final fun getSeatNumber ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hvho1119/srt/Train {
+	public fun <init> (Ljava/lang/String;Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;ZZZ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/hvho1119/srt/Station;
+	public final fun component3 ()Lio/github/hvho1119/srt/Station;
+	public final fun component4 ()Ljava/time/LocalDateTime;
+	public final fun component5 ()Ljava/time/LocalDateTime;
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;ZZZ)Lio/github/hvho1119/srt/Train;
+	public static synthetic fun copy$default (Lio/github/hvho1119/srt/Train;Ljava/lang/String;Lio/github/hvho1119/srt/Station;Lio/github/hvho1119/srt/Station;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;ZZZILjava/lang/Object;)Lio/github/hvho1119/srt/Train;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArrivalDateTime ()Ljava/time/LocalDateTime;
+	public final fun getArrivalStation ()Lio/github/hvho1119/srt/Station;
+	public final fun getDepartureDateTime ()Ljava/time/LocalDateTime;
+	public final fun getDepartureStation ()Lio/github/hvho1119/srt/Station;
+	public final fun getGeneralSeatsAvailable ()Z
+	public final fun getSpecialSeatsAvailable ()Z
+	public final fun getTrainNumber ()Ljava/lang/String;
+	public final fun getWaitlistAvailable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}

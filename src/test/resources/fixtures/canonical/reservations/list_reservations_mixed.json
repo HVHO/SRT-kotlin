@@ -1,0 +1,40 @@
+{
+  "reservations": [
+    {
+      "reservationId": "PNR0000001",
+      "passengerCount": 1,
+      "totalPrice": 52300,
+      "paymentDeadline": "2026-04-11T23:00:00",
+      "paid": false,
+      "ticketDetailFixture": "fixtures/canonical/tickets/ticket_detail_pnr0000001.json",
+      "train": {
+        "trainNumber": "00301",
+        "departureStation": "수서",
+        "arrivalStation": "부산",
+        "departureDateTime": "2026-04-12T05:30:00",
+        "arrivalDateTime": "2026-04-12T08:11:00",
+        "generalSeatsAvailable": true,
+        "specialSeatsAvailable": false,
+        "waitlistAvailable": true
+      }
+    },
+    {
+      "reservationId": "PNR0000002",
+      "passengerCount": 2,
+      "totalPrice": 67800,
+      "paymentDeadline": null,
+      "paid": true,
+      "ticketDetailFixture": "fixtures/canonical/tickets/ticket_detail_pnr0000002.json",
+      "train": {
+        "trainNumber": "00507",
+        "departureStation": "수서",
+        "arrivalStation": "대전",
+        "departureDateTime": "2026-04-13T06:20:00",
+        "arrivalDateTime": "2026-04-13T07:18:00",
+        "generalSeatsAvailable": false,
+        "specialSeatsAvailable": true,
+        "waitlistAvailable": false
+      }
+    }
+  ]
+}

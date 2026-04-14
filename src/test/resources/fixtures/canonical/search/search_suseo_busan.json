@@ -1,0 +1,43 @@
+{
+  "request": {
+    "departureStation": "수서",
+    "arrivalStation": "부산",
+    "departureDate": "2026-04-12",
+    "departureTime": "00:00:00",
+    "timeLimit": "12:00:00",
+    "availableOnly": false
+  },
+  "trains": [
+    {
+      "trainNumber": "00301",
+      "departureStation": "수서",
+      "arrivalStation": "부산",
+      "departureDateTime": "2026-04-12T05:30:00",
+      "arrivalDateTime": "2026-04-12T08:11:00",
+      "generalSeatsAvailable": true,
+      "specialSeatsAvailable": false,
+      "waitlistAvailable": true,
+      "seatStates": {
+        "general": "예약가능",
+        "special": "매진",
+        "waitlistCode": "9"
+      }
+    },
+    {
+      "trainNumber": "00303",
+      "departureStation": "수서",
+      "arrivalStation": "부산",
+      "departureDateTime": "2026-04-12T06:00:00",
+      "arrivalDateTime": "2026-04-12T08:23:00",
+      "generalSeatsAvailable": false,
+      "specialSeatsAvailable": true,
+      "waitlistAvailable": false,
+      "seatStates": {
+        "general": "매진",
+        "special": "예약가능",
+        "waitlistCode": "0"
+      }
+    }
+  ],
+  "selectedTrainNumber": "00301"
+}

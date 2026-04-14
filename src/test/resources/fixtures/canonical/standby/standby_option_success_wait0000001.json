@@ -1,0 +1,7 @@
+{
+  "reservationId": "WAIT0000001",
+  "agreeSms": true,
+  "agreeClassChange": true,
+  "telNo": "010-1234-5678",
+  "httpStatus": 200
+}

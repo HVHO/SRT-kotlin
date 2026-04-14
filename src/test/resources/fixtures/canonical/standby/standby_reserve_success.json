@@ -1,0 +1,23 @@
+{
+  "searchFixture": "fixtures/canonical/search/search_suseo_daejeon_waitlist.json",
+  "selectedTrainNumber": "00311",
+  "jobId": "1102",
+  "request": {
+    "seatPreference": "GENERAL_FIRST",
+    "mobilePhone": "010-1234-5678",
+    "passengers": [
+      {
+        "type": "ADULT",
+        "count": 1
+      }
+    ]
+  },
+  "reservation": {
+    "reservationId": "WAIT0000001",
+    "passengerCount": 1,
+    "totalPrice": 0,
+    "paymentDeadline": null,
+    "paid": false
+  },
+  "standbyOptionFixture": "fixtures/canonical/standby/standby_option_success_wait0000001.json"
+}

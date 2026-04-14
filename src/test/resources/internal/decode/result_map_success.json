@@ -1,0 +1,12 @@
+{
+  "resultMap": [
+    {
+      "strResult": "SUCC",
+      "msgCd": "IRT000000",
+      "msgTxt": "정상 처리되었습니다."
+    }
+  ],
+  "payload": {
+    "ticketCount": 1
+  }
+}

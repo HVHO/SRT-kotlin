@@ -1,0 +1,13 @@
+{
+  "reservationId": "PNR0000001",
+  "tickets": [
+    {
+      "passengerType": "ADULT",
+      "count": 1,
+      "carNumber": "18",
+      "seatNumber": "10A",
+      "price": 52300,
+      "discount": 600
+    }
+  ]
+}

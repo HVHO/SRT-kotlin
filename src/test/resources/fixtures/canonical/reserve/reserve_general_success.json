@@ -1,0 +1,25 @@
+{
+  "searchFixture": "fixtures/canonical/search/search_suseo_busan.json",
+  "selectedTrainNumber": "00301",
+  "request": {
+    "seatPreference": "GENERAL_FIRST",
+    "passengers": [
+      {
+        "type": "ADULT",
+        "count": 1
+      }
+    ]
+  },
+  "reservation": {
+    "reservationId": "PNR0000001",
+    "passengerCount": 1,
+    "totalPrice": 52300,
+    "paymentDeadline": "2026-04-11T23:00:00",
+    "paid": false
+  },
+  "linkedFixtures": {
+    "reservations": "fixtures/canonical/reservations/list_reservations_mixed.json",
+    "ticketDetail": "fixtures/canonical/tickets/ticket_detail_pnr0000001.json",
+    "cancel": "fixtures/canonical/cancel/cancel_success_pnr0000001.json"
+  }
+}

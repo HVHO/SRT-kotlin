@@ -1,0 +1,28 @@
+{
+  "request": {
+    "departureStation": "수서",
+    "arrivalStation": "대전",
+    "departureDate": "2026-04-14",
+    "departureTime": "00:00:00",
+    "timeLimit": "12:00:00",
+    "availableOnly": false
+  },
+  "trains": [
+    {
+      "trainNumber": "00311",
+      "departureStation": "수서",
+      "arrivalStation": "대전",
+      "departureDateTime": "2026-04-14T00:20:00",
+      "arrivalDateTime": "2026-04-14T01:18:00",
+      "generalSeatsAvailable": false,
+      "specialSeatsAvailable": false,
+      "waitlistAvailable": true,
+      "seatStates": {
+        "general": "매진",
+        "special": "매진",
+        "waitlistCode": "9"
+      }
+    }
+  ],
+  "selectedTrainNumber": "00311"
+}
